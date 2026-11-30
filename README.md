@@ -28,7 +28,7 @@ Aplicativo de recomendação e planejamento personalizado de viagens.
 **Já tem o Flutter instalado?** Então são só três comandos:
 
 ```powershell
-git clone https://github.com/tbahiasantos/tripwise.git
+git clone https://github.com/analuribasp/tripwise.git
 cd tripwise
 flutter pub get
 flutter run -d chrome          # ou: flutter run -d emulator-5554 (celular virtual)
