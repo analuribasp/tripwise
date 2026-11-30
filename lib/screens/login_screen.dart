@@ -104,11 +104,24 @@ class _LoginScreenState extends State<LoginScreen> {
                       Align(
                         alignment: Alignment.centerRight,
                         child: TextButton(
-                          onPressed: () =>
-                              ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                                content: Text(
-                                    'Recuperação de senha chega na próxima sprint.')),
+                          onPressed: () => showDialog<void>(
+                            context: context,
+                            builder: (ctx) => AlertDialog(
+                              backgroundColor: AppColors.offWhite,
+                              title: const Text('Esqueceu a senha?'),
+                              content: const Text(
+                                  'Seus dados ficam guardados só neste aparelho, '
+                                  'então não há envio de e-mail para recuperar a senha.\n\n'
+                                  'Se você ainda estiver logado em outro momento, '
+                                  'troque a senha em Perfil → Alterar senha. '
+                                  'Se não lembrar, crie uma nova conta.'),
+                              actions: [
+                                TextButton(
+                                  onPressed: () => Navigator.pop(ctx),
+                                  child: const Text('Entendi'),
+                                ),
+                              ],
+                            ),
                           ),
                           child: const Text('Esqueci minha senha',
                               style: TextStyle(

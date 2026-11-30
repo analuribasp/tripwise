@@ -54,24 +54,29 @@ Perfil + Preferências + Orçamento + Período
 
 ## Telas
 
+🎬 **Vídeo de demonstração:** [`docs/demo-tripwise.mp4`](docs/demo-tripwise.mp4)
+
 | Início | Cadastro | Home | Preferências |
 |:---:|:---:|:---:|:---:|
 | <img src="docs/screenshots/01-inicio.png" width="190"> | <img src="docs/screenshots/02-cadastro.png" width="190"> | <img src="docs/screenshots/03-home.png" width="190"> | <img src="docs/screenshots/04-preferencias.png" width="190"> |
 | **Travel Match** | **Destino** | **Planejar viagem** | **Minhas viagens** |
 | <img src="docs/screenshots/05-travel-match.png" width="190"> | <img src="docs/screenshots/06-destino.png" width="190"> | <img src="docs/screenshots/11-planejar-viagem.png" width="190"> | <img src="docs/screenshots/09-minhas-viagens.png" width="190"> |
-| **Viagem + roteiro** | **Perfil** | **Sobre** | |
-| <img src="docs/screenshots/10-viagem-roteiro.png" width="190"> | <img src="docs/screenshots/12-perfil.png" width="190"> | <img src="docs/screenshots/08-sobre.png" width="190"> | |
+| **Viagem + roteiro** | **Favoritos** | **Perfil** | **Alterar senha** |
+| <img src="docs/screenshots/10-viagem-roteiro.png" width="190"> | <img src="docs/screenshots/13-favoritos.png" width="190"> | <img src="docs/screenshots/12-perfil.png" width="190"> | <img src="docs/screenshots/14-alterar-senha.png" width="190"> |
 
 ## O que o app faz
 
 **Conta e sessão**
-- Cadastro com perfil de viajante, login e perfil editável (dá para excluir a conta)
+- Cadastro com perfil de viajante, login e perfil editável
+- Alterar senha, sair e excluir a conta
 - O app lembra quem está logado, mesmo depois de fechado
 
 **Travel Match**
 - Questionário: origem, orçamento, duração, viajantes, tipo de viagem e prioridade
 - Ranking de destinos por **% de compatibilidade**, calculado com os dados do banco
 - Detalhe do destino com motivos do match, estimativa de gastos e favorito (♥)
+- Tela **Favoritos** com os destinos salvos (coração no topo da Home)
+- Atalhos "Inspire-se por estilo" na Home já abrem o questionário com o tipo escolhido
 
 **Viagens**
 - Planejar uma viagem (datas, pessoas, orçamento, status, observações)
@@ -81,10 +86,10 @@ Perfil + Preferências + Orçamento + Período
 ## Persistência de dados (Sprint 3)
 
 - **SQLite** com `sqflite`: banco `tripwise.db` com **10 tabelas**, chaves estrangeiras e `ON DELETE CASCADE`
-- **CRUD completo** em usuários, viagens e itens do roteiro
+- **CRUD completo** em usuários, viagens, itens do roteiro e favoritos
 - **SharedPreferences** para a sessão do usuário logado
 - Senhas guardadas como **hash SHA-256**, nunca em texto puro
-- **Testes automáticos** do CRUD em banco em memória (`flutter test`)
+- **10 testes automáticos** (CRUD, Travel Match, favoritos, alterar senha e fluxo de telas) em banco em memória (`flutter test`)
 
 Detalhes em **[docs/BANCO_DE_DADOS.md](docs/BANCO_DE_DADOS.md)**.
 
@@ -126,6 +131,9 @@ Algum erro? Veja a tabela **[Deu erro? Problemas comuns](docs/INSTALACAO.md#10-d
 | Proposta | Apresentação do projeto | [`docs/apresentacao-tripwise.pdf`](docs/apresentacao-tripwise.pdf) |
 | Sprint 2 | Interface do app e navegação em Flutter | [`docs/sprint2-interface-do-app.pdf`](docs/sprint2-interface-do-app.pdf) |
 | Sprint 3 | Armazenamento e persistência (SQLite + CRUD) | [`docs/sprint3-armazenamento-e-persistencia.pdf`](docs/sprint3-armazenamento-e-persistencia.pdf) |
+| Sprint 4 | Entrega final: documentação completa do sistema | [`docs/sprint4-documentacao-do-sistema.pdf`](docs/sprint4-documentacao-do-sistema.pdf) |
+| Sprint 4 | Slides da apresentação final (PDF e PowerPoint com vídeo) | [`docs/apresentacao-final.pdf`](docs/apresentacao-final.pdf) · [`docs/apresentacao-final.pptx`](docs/apresentacao-final.pptx) |
+| Sprint 4 | Vídeo de demonstração de todas as funcionalidades (2 min 30 s) | [`docs/demo-tripwise.mp4`](docs/demo-tripwise.mp4) |
 
 ## Equipe
 

@@ -59,7 +59,7 @@ Cada passo mostra uma operação no banco. Fale a letra (C, R, U, D) em voz alta
 | 1 | Tela inicial → **Começar agora** → preencha nome, e-mail, cidade e senha, escolha estilos → **Criar conta** | **C** `INSERT` em `usuarios` e `usuario_estilos` (senha salva como hash) |
 | 2 | Mostre a **Home** com o seu nome | **R** `SELECT` em `usuarios` |
 | 3 | Aba **Match** → ajuste orçamento e tipo de viagem → **Encontrar meu match** | **C** `INSERT` em `buscas`; **R** `SELECT` em `destinos` e `custos_destino` para calcular o % de match |
-| 4 | Abra o 1º destino e toque no **♥** | **C** `INSERT` em `favoritos` (tocar de novo = **D**) |
+| 4 | Abra o 1º destino e toque no **♥**; volte à Home e toque no **♥** do topo | **C** `INSERT` em `favoritos` (tocar de novo = **D**); **R** a tela **Favoritos** lista os salvos |
 | 5 | **Planejar esta viagem** → escolha as datas → **Salvar viagem** | **C** `INSERT` em `viagens` + cópia do roteiro sugerido para `roteiro_itens` (em uma transação) |
 | 6 | Na tela da viagem: **+ Atividade** → preencha → **Salvar** | **C** `INSERT` em `roteiro_itens` |
 | 7 | Marque uma atividade como feita (☑) | **U** `UPDATE roteiro_itens SET concluido = 1` |
@@ -69,7 +69,22 @@ Cada passo mostra uma operação no banco. Fale a letra (C, R, U, D) em voz alta
 | 11 | Feche o app e abra de novo (seção 4.1) | Continua logado e com tudo salvo → **persistência** |
 | 12 | Aba **Viagens** → ⋮ → **Excluir** a viagem | **D** `DELETE` em `viagens`; os itens do roteiro somem juntos (`ON DELETE CASCADE`) |
 | 13 | Home → ícone de **perfil** → edite o nome → **Salvar** | **U** `UPDATE` em `usuarios` e `usuario_estilos` |
+| 13b | No perfil → **Alterar senha** → senha atual + nova (mín. 6) | **U** `UPDATE usuarios SET senha_hash` (a senha antiga deixa de funcionar) |
 | 14 | (Opcional, no final) **Excluir minha conta** | **D** `DELETE` em `usuarios` → apaga em cascata viagens, roteiros, buscas e favoritos |
+
+---
+
+## 3.1. Demonstrar no celular de verdade (opcional)
+
+Com o celular Android no **modo desenvolvedor** e a **depuração USB** ligada (Configurações → Sobre o telefone → Informações do software → toque 7x em *Número de compilação*), conecte no PC e rode:
+
+```powershell
+flutter devices                 # o celular deve aparecer na lista
+flutter build apk --release
+flutter install --release       # instala o TripWise no celular
+```
+
+O app fica instalado e funciona sem o PC. Para os comandos `adb` da seção 4.2, com o celular e o emulador ligados ao mesmo tempo, use `adb -d` (celular) ou `adb -e` (emulador).
 
 ---
 
