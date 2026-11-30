@@ -12,7 +12,10 @@ import '../widgets/tw_widgets.dart';
 
 /// Questionário do Travel Match: como o usuário quer viajar.
 class PreferencesScreen extends StatefulWidget {
-  const PreferencesScreen({super.key});
+  /// Tipo de viagem pré-selecionado (ex.: atalho "Praia" da Home).
+  final String? tipoInicial;
+
+  const PreferencesScreen({super.key, this.tipoInicial});
 
   @override
   State<PreferencesScreen> createState() => _PreferencesScreenState();
@@ -45,6 +48,10 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
           (usuario != null && usuario.cidadeOrigem.isNotEmpty
               ? _prefs.copyWith(origem: usuario.cidadeOrigem)
               : _prefs);
+      final tipo = widget.tipoInicial;
+      if (tipo != null && _tipos.contains(tipo)) {
+        _prefs = _prefs.copyWith(tipo: tipo);
+      }
     });
   }
 

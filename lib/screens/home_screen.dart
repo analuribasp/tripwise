@@ -252,7 +252,12 @@ class _StyleTile extends StatelessWidget {
       borderRadius: BorderRadius.circular(18),
       child: InkWell(
         borderRadius: BorderRadius.circular(18),
-        onTap: () => AppRoutes.goToTab(context, 1),
+        // Abre o questionário já com o tipo de viagem escolhido.
+        onTap: () => Navigator.of(context).pushNamedAndRemoveUntil(
+          AppRoutes.preferences,
+          (route) => route.settings.name == AppRoutes.home,
+          arguments: label,
+        ),
         child: SizedBox(
           height: 92,
           child: Padding(

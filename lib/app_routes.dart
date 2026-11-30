@@ -52,7 +52,8 @@ class AppRoutes {
       login => const LoginScreen(),
       signup => const SignupScreen(),
       home => const HomeScreen(),
-      preferences => const PreferencesScreen(),
+      preferences =>
+        PreferencesScreen(tipoInicial: args is String ? args : null),
       match => MatchScreen(
           preferences:
               args is TripPreferences ? args : TripPreferences.initial(),
