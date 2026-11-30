@@ -87,7 +87,7 @@ Escolha uma pasta (exemplo: Documentos) e baixe o código:
 
 ```powershell
 cd $env:USERPROFILE\Documents
-git clone https://github.com/tbahiasantos/tripwise.git
+git clone https://github.com/analuribasp/tripwise.git
 cd tripwise
 flutter pub get
 ```
@@ -164,7 +164,8 @@ flutter run -d emulator-5554
 
 ## 8. Rodar no seu celular de verdade (opcional)
 
-1. No celular Android: **Configurações → Sobre o telefone** → toque **7 vezes** em **Número da versão**. Aparece "Você agora é um desenvolvedor".
+1. No celular Android: **Configurações → Sobre o telefone** → toque **7 vezes** em **Número da versão** (na Samsung: **Sobre o telefone → Informações do software → Número de compilação**). Aparece "Você agora é um desenvolvedor".
+   - **Samsung:** desligue antes a **Proteção automática** (*Configurações → Segurança e privacidade*). Ela bloqueia a depuração USB e a instalação de APK. Ligue de novo no final.
 2. **Configurações → Sistema → Opções do desenvolvedor** → ative **Depuração USB**.
 3. Conecte o celular no PC pelo cabo USB e aceite o aviso **"Permitir depuração USB?"** no celular.
 4. No PowerShell:
@@ -179,6 +180,18 @@ flutter devices
 flutter run -d IDENTIFICADOR_DO_CELULAR
 ```
 
+> Se o `flutter devices` ou o `adb devices` mostrar **`unauthorized`**, o aviso não foi aceito: desbloqueie a tela, em *Opções do desenvolvedor* toque em **Revogar autorizações de depuração USB**, desligue e ligue a **Depuração USB** e reconecte o cabo.
+
+### 8.1. Instalar sem cabo (APK)
+
+Para deixar o app instalado no celular, sem depender do PC:
+
+```powershell
+flutter build apk --release
+```
+
+O instalador fica em `build\app\outputs\flutter-apk\app-release.apk`. Mande o arquivo para o celular (WhatsApp como **documento**, Google Drive ou cabo), toque nele e permita **instalar apps desta fonte**. Se o Play Protect avisar, toque em **Mais detalhes → Instalar mesmo assim** (o aviso aparece só porque o app não veio da Play Store). Para remover, segure o ícone e toque em **Desinstalar**: o app e os dados são apagados.
+
 ---
 
 ## 9. Rodar os testes automáticos
@@ -187,7 +200,16 @@ flutter run -d IDENTIFICADOR_DO_CELULAR
 flutter test
 ```
 
-Resultado esperado: `All tests passed!`. São 5 testes, 4 deles do banco de dados: criação das tabelas, CRUD de usuário, cálculo do Travel Match e CRUD de viagem + roteiro com exclusão em cascata.
+Resultado esperado: `+91: All tests passed!`. São **91 testes**, organizados por camada:
+
+| Pasta | Testes | O que é verificado |
+|---|---|---|
+| `test/banco/` | 30 | CRUD de usuários, viagens e roteiro, exclusão em cascata, restrições do banco (FK e CHECK), favoritos, histórico de buscas, alterar senha, perfil e sessão |
+| `test/modelos/` | 32 | Conversão entre banco e objetos (`toMap`/`fromMap`), cálculo de custos, duração da viagem, formatação de datas e valores |
+| `test/regras/` | 7 | Regras do Travel Match (tipo, orçamento, bônus de prioridade, limites de 30% a 99%) |
+| `test/telas/` | 22 | Rotas, cadastro, questionário, formulário da viagem e fluxo inicial (testes de widget) |
+
+Para rodar só uma pasta: `flutter test test/banco`.
 
 ---
 
@@ -203,6 +225,7 @@ Resultado esperado: `All tests passed!`. São 5 testes, 4 deles do banco de dado
 | Aviso amarelo `Expected to find fonts for ... CupertinoIcons` | Pode ignorar, não afeta o app. |
 | `Visual Studio not installed` no `flutter doctor` | Pode ignorar, só é necessário para apps de Windows. |
 | App no navegador abre em branco | Rode `dart run sqflite_common_ffi_web:setup` e tente de novo. |
+| `adb devices` mostra **`unauthorized`** | Veja a dica no fim do passo 8 (revogar autorizações e reconectar), ou instale pelo APK (8.1). |
 | Quero **apagar todos os dados** do app no emulador | `& "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" shell pm clear br.pucminas.tripwise` |
 
 ---

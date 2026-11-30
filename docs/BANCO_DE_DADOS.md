@@ -1,6 +1,6 @@
 # Banco de dados
 
-Resumo do banco SQLite do TripWise. O projeto completo (diagrama entidade-relacionamento, dicionário de dados e SQL) está no PDF **[sprint3-armazenamento-e-persistencia.pdf](sprint3-armazenamento-e-persistencia.pdf)**.
+Resumo do banco SQLite do TripWise. O projeto completo (diagrama entidade-relacionamento, dicionário de dados e matriz CRUD) está na **[documentação da Sprint 4](sprint4-documentacao-do-sistema.pdf)**; o SQL de criação está também no **[PDF da Sprint 3](sprint3-armazenamento-e-persistencia.pdf)**.
 
 ## Visão geral
 
@@ -36,11 +36,12 @@ O SQL completo de criação está em [`lib/data/schema.dart`](../lib/data/schema
 
 | Tabela | Create | Read | Update | Delete |
 |---|---|---|---|---|
-| `usuarios` | Cadastro | Login, Home, Perfil | Perfil | Perfil → Excluir conta |
+| `usuarios` | Cadastro | Login, Home, Perfil | Perfil (dados e **alterar senha**) | Perfil → Excluir conta |
+| `usuario_estilos` | Cadastro | Perfil | Perfil (troca de estilos) | Cascata ao excluir conta |
 | `viagens` | Planejar esta viagem | Home, Minhas Viagens, Viagem | Editar viagem | Minhas Viagens, Viagem |
 | `roteiro_itens` | + Atividade / cópia do roteiro sugerido | Tela da viagem | Editar atividade, marcar feita | Lixeira da atividade |
-| `favoritos` | ♥ no destino | ♥ preenchido | — | ♥ de novo |
-| `buscas` | Encontrar meu match | Preenche o questionário | — | Cascata |
+| `favoritos` | ♥ no destino | Tela **Favoritos**, ♥ preenchido | — | ♥ de novo |
+| `buscas` | Encontrar meu match | Preenche o questionário | — | Cascata ao excluir conta |
 
 ## Arquivos do código
 
@@ -48,11 +49,12 @@ O SQL completo de criação está em [`lib/data/schema.dart`](../lib/data/schema
 |---|---|
 | `lib/data/schema.dart` | `CREATE TABLE` das 10 tabelas e dados iniciais (8 destinos) |
 | `lib/data/database_helper.dart` | Abre o banco, ativa as chaves estrangeiras, cria tabelas e dados |
-| `lib/data/usuario_repository.dart` | CRUD de usuários e estilos, hash da senha |
+| `lib/data/usuario_repository.dart` | CRUD de usuários e estilos, hash da senha e alterar senha |
 | `lib/data/viagem_repository.dart` | CRUD de viagens e itens do roteiro |
-| `lib/data/destino_repository.dart` | Destinos, cálculo do Travel Match, buscas e favoritos |
+| `lib/data/destino_repository.dart` | Destinos, cálculo do Travel Match, buscas e favoritos (incluindo a lista de favoritos) |
 | `lib/data/session.dart` | Sessão com SharedPreferences |
-| `test/database_test.dart` | Testes do CRUD em banco em memória |
+| `lib/data/db_factory_web.dart` / `db_factory_stub.dart` | Escolhe o SQLite do navegador (web) ou o nativo (Android) |
+| `test/banco/` | 30 testes do banco em memória: CRUD, cascata, restrições, favoritos, buscas, senha, perfil e sessão |
 
 ## Ver os dados no celular virtual
 

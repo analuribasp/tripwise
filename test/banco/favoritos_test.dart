@@ -16,6 +16,40 @@ void main() {
     DatabaseHelper.caminhoPersonalizado = inMemoryDatabasePath;
   });
 
+  test('adiciona e remove um destino dos favoritos', () async {
+    final usuarioId = await UsuarioRepository.cadastrar(
+      nome: 'Teste',
+      email: 'teste@email.com',
+      senha: '123456',
+    );
+
+    final destinos = await DestinoRepository.listar();
+    final destinoId = destinos.first.id;
+
+    expect(
+      await DestinoRepository.isFavorito(usuarioId, destinoId),
+      isFalse,
+    );
+
+    final adicionado =
+        await DestinoRepository.alternarFavorito(usuarioId, destinoId);
+
+    expect(adicionado, isTrue);
+    expect(
+      await DestinoRepository.isFavorito(usuarioId, destinoId),
+      isTrue,
+    );
+
+    final removido =
+        await DestinoRepository.alternarFavorito(usuarioId, destinoId);
+
+    expect(removido, isFalse);
+    expect(
+      await DestinoRepository.isFavorito(usuarioId, destinoId),
+      isFalse,
+    );
+  });
+
   test('lista os favoritos do mais recente para o mais antigo', () async {
     final usuario = await UsuarioRepository.cadastrar(
         nome: 'Marina Costa', email: 'lista@x.com', senha: '123456');
