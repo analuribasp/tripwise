@@ -1,6 +1,8 @@
 # Manual de demonstração em aula
 
-Roteiro para apresentar o TripWise **no celular virtual (emulador Android) do computador** e provar ao professor que os dados ficam **gravados no aparelho** (SQLite + SharedPreferences).
+Roteiro para apresentar o TripWise **no celular virtual (emulador Android) do computador ou em um celular de verdade** e provar ao professor que os dados ficam **gravados no aparelho** (SQLite + SharedPreferences).
+
+> 🎬 Existe também um **[vídeo de demonstração](demo-tripwise.mp4)** (2 min 30 s) com todas as funcionalidades. Ele já está nos [slides em PowerPoint](apresentacao-final.pptx).
 
 > Ainda não instalou nada? Comece pelo **[Manual de instalação](INSTALACAO.md)**.
 
@@ -13,6 +15,7 @@ Roteiro para apresentar o TripWise **no celular virtual (emulador Android) do co
 1. [Checklist antes da aula](#1-checklist-antes-da-aula)
 2. [Ligar o celular virtual e abrir o app](#2-ligar-o-celular-virtual-e-abrir-o-app)
 3. [Roteiro da demonstração (CRUD)](#3-roteiro-da-demonstração-crud)
+   - [3.1. Demonstrar no celular de verdade](#31-demonstrar-no-celular-de-verdade-opcional)
 4. [Provar que os dados estão gravados](#4-provar-que-os-dados-estão-gravados)
 5. [O que falar sobre o banco de dados](#5-o-que-falar-sobre-o-banco-de-dados)
 6. [Plano B se algo der errado](#6-plano-b-se-algo-der-errado)
@@ -30,7 +33,7 @@ Faça isto **antes** de chegar na sala (de preferência no dia anterior):
     ```powershell
     & "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" shell pm clear br.pucminas.tripwise
     ```
-- [ ] Notebook **na tomada** (o emulador gasta bateria) e com o **PDF da Sprint 3** aberto em outra janela.
+- [ ] Notebook **na tomada** (o emulador gasta bateria) e com os **slides** e a **documentação da Sprint 4** abertos em outra janela.
 - [ ] Deixar dois PowerShell abertos: um para o app e outro para os comandos de prova (seção 4).
 
 ---
@@ -165,9 +168,9 @@ Frases curtas para explicar durante a demonstração:
 - "A senha **não fica em texto puro**: salvamos o **hash SHA-256**."
 - "A **sessão** (quem está logado) fica no **SharedPreferences**, visto na aula de Persistência parte 1."
 - "O acesso ao banco fica em **repositórios** (`lib/data/`), um para cada tabela, como o `SQLHelper` do exemplo da aula."
-- "Temos **testes automáticos** que rodam o CRUD inteiro em um banco em memória (`flutter test`)."
+- "Temos **10 testes automáticos** que rodam o CRUD inteiro em um banco em memória (`flutter test`)."
 
-O projeto completo do banco (diagrama, dicionário de dados e SQL) está no PDF **`docs/sprint3-armazenamento-e-persistencia.pdf`** e em **[BANCO_DE_DADOS.md](BANCO_DE_DADOS.md)**.
+O projeto completo do banco (diagrama, dicionário de dados e matriz CRUD) está na **[documentação da Sprint 4](sprint4-documentacao-do-sistema.pdf)** (o SQL está no **[PDF da Sprint 3](sprint3-armazenamento-e-persistencia.pdf)**) e em **[BANCO_DE_DADOS.md](BANCO_DE_DADOS.md)**.
 
 ---
 
@@ -179,4 +182,5 @@ O projeto completo do banco (diagrama, dicionário de dados e SQL) está no PDF 
 | `flutter run` demorando demais | Abra o app pelo **ícone** no emulador, pois ele já está instalado. |
 | App com dados "bagunçados" de testes | Zere com `adb shell pm clear br.pucminas.tripwise` (seção 1) e recomece pelo cadastro. |
 | Sem emulador funcionando | Rode no navegador: `flutter run -d chrome`. O CRUD funciona igual. |
-| Nada funciona | Mostre o **PDF da Sprint 3**, que tem prints de todas as operações CRUD e a saída dos testes. |
+| Sem PC na sala, só o celular | Prove a persistência no próprio celular: feche e reabra o app; *Configurações → Apps → TripWise → Forçar parada* e abra de novo; em *Armazenamento*, os **Dados** crescem conforme você cria viagens. |
+| Nada funciona | Passe o **[vídeo de demonstração](demo-tripwise.mp4)** e mostre a **[documentação da Sprint 4](sprint4-documentacao-do-sistema.pdf)**, com prints de todas as telas e a saída dos testes. |

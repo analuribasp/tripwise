@@ -10,7 +10,7 @@ Aplicativo de recomendação e planejamento personalizado de viagens.
 ![Dart](https://img.shields.io/badge/Dart-3-0175C2?logo=dart&logoColor=white)
 ![SQLite](https://img.shields.io/badge/banco-SQLite-003B57?logo=sqlite&logoColor=white)
 ![Plataformas](https://img.shields.io/badge/plataformas-Android%20%7C%20Web-2E7C64)
-![Status](https://img.shields.io/badge/status-Sprint%203-FD5B44)
+![Status](https://img.shields.io/badge/status-entrega%20final%20(Sprint%204)-FD5B44)
 
 </div>
 
@@ -21,14 +21,15 @@ Aplicativo de recomendação e planejamento personalizado de viagens.
 | Quero… | Abra |
 |---|---|
 | **Instalar tudo do zero e rodar o app** (Windows, passo a passo) | 📘 [Manual de instalação](docs/INSTALACAO.md) |
-| **Apresentar o app em aula** no celular virtual e provar que os dados ficam salvos | 🎤 [Manual de demonstração](docs/DEMONSTRACAO.md) |
+| **Apresentar o app em aula** (celular ou emulador) e provar que os dados ficam salvos | 🎤 [Manual de demonstração](docs/DEMONSTRACAO.md) |
+| **Ver o app funcionando** sem instalar nada | 🎬 [Vídeo de demonstração](docs/demo-tripwise.mp4) |
 | **Entender o banco de dados** (tabelas e CRUD) | 🗄️ [Banco de dados](docs/BANCO_DE_DADOS.md) |
-| **Ver as entregas** de cada sprint (PDFs) | 📄 [Entregas](#entregas) |
+| **Ver as entregas** de cada sprint (PDFs, slides e vídeo) | 📄 [Entregas](#entregas) |
 
-**Já tem o Flutter instalado?** Então são só três comandos:
+**Já tem o Flutter instalado?** Então são só quatro comandos:
 
 ```powershell
-git clone https://github.com/tbahiasantos/tripwise.git
+git clone https://github.com/analuribasp/tripwise.git
 cd tripwise
 flutter pub get
 flutter run -d chrome          # ou: flutter run -d emulator-5554 (celular virtual)
@@ -72,7 +73,7 @@ Perfil + Preferências + Orçamento + Período
 - O app lembra quem está logado, mesmo depois de fechado
 
 **Travel Match**
-- Questionário: origem, orçamento, duração, viajantes, tipo de viagem e prioridade
+- Questionário: origem, orçamento, duração, viajantes, tipo de viagem e prioridade (lembra a última busca)
 - Ranking de destinos por **% de compatibilidade**, calculado com os dados do banco
 - Detalhe do destino com motivos do match, estimativa de gastos e favorito (♥)
 - Tela **Favoritos** com os destinos salvos (coração no topo da Home)
@@ -83,7 +84,7 @@ Perfil + Preferências + Orçamento + Período
 - Listar, editar e excluir viagens
 - Roteiro dia a dia: adicionar, editar, marcar como feita e excluir atividades
 
-## Persistência de dados (Sprint 3)
+## Persistência de dados
 
 - **SQLite** com `sqflite`: banco `tripwise.db` com **10 tabelas**, chaves estrangeiras e `ON DELETE CASCADE`
 - **CRUD completo** em usuários, viagens, itens do roteiro e favoritos
@@ -101,7 +102,7 @@ lib/
 ├── app_routes.dart          # rotas nomeadas e barra de abas
 ├── data/                    # banco SQLite, repositórios (CRUD) e sessão
 ├── models/                  # usuário, destino, viagem e preferências
-├── screens/                 # uma tela por arquivo
+├── screens/                 # 14 telas, uma por arquivo
 ├── theme/                   # cores, fontes e estilo visual
 └── widgets/                 # componentes reutilizáveis (botões, cartões…)
 assets/                      # fontes e logo
@@ -120,6 +121,7 @@ android/                     # versão Android
 | `flutter devices` | Lista os aparelhos disponíveis (emulador, celular, Chrome) |
 | `flutter run -d emulator-5554` | Abre o app no celular virtual |
 | `flutter test` | Roda os testes automáticos |
+| `flutter build apk --release` | Gera o instalador (APK) para celular Android |
 | `r` / `R` / `q` (com o app rodando) | Recarregar / reiniciar / fechar o app |
 
 Algum erro? Veja a tabela **[Deu erro? Problemas comuns](docs/INSTALACAO.md#10-deu-erro-problemas-comuns)**.
@@ -131,13 +133,13 @@ Algum erro? Veja a tabela **[Deu erro? Problemas comuns](docs/INSTALACAO.md#10-d
 | Proposta | Apresentação do projeto | [`docs/apresentacao-tripwise.pdf`](docs/apresentacao-tripwise.pdf) |
 | Sprint 2 | Interface do app e navegação em Flutter | [`docs/sprint2-interface-do-app.pdf`](docs/sprint2-interface-do-app.pdf) |
 | Sprint 3 | Armazenamento e persistência (SQLite + CRUD) | [`docs/sprint3-armazenamento-e-persistencia.pdf`](docs/sprint3-armazenamento-e-persistencia.pdf) |
-| Sprint 4 | Entrega final: documentação completa do sistema | [`docs/sprint4-documentacao-do-sistema.pdf`](docs/sprint4-documentacao-do-sistema.pdf) |
-| Sprint 4 | Slides da apresentação final (PDF e PowerPoint com vídeo) | [`docs/apresentacao-final.pdf`](docs/apresentacao-final.pdf) · [`docs/apresentacao-final.pptx`](docs/apresentacao-final.pptx) |
-| Sprint 4 | Vídeo de demonstração de todas as funcionalidades (2 min 30 s) | [`docs/demo-tripwise.mp4`](docs/demo-tripwise.mp4) |
+| Sprint 4 | Entrega final: documentação do sistema, slides e vídeo de demonstração | [`documentação`](docs/sprint4-documentacao-do-sistema.pdf) · [`slides (PDF)`](docs/apresentacao-final.pdf) · [`slides com vídeo (PowerPoint)`](docs/apresentacao-final.pptx) · [`vídeo`](docs/demo-tripwise.mp4) |
 
 ## Equipe
 
 Projeto Integrado · Desenvolvimento Móvel · PUC Minas · 2026/2
+
+Repositório: [github.com/analuribasp/tripwise](https://github.com/analuribasp/tripwise)
 
 - Ana Luiza Ribas
 - Ana Paula Lopes
