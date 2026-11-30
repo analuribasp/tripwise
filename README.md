@@ -90,7 +90,7 @@ Perfil + Preferências + Orçamento + Período
 - **CRUD completo** em usuários, viagens, itens do roteiro e favoritos
 - **SharedPreferences** para a sessão do usuário logado
 - Senhas guardadas como **hash SHA-256**, nunca em texto puro
-- **10 testes automáticos** (CRUD, Travel Match, favoritos, alterar senha e fluxo de telas) em banco em memória (`flutter test`)
+- **91 testes automáticos** organizados por camada em `test/` (banco, modelos, regras do Travel Match e telas), com banco em memória (`flutter test`)
 
 Detalhes em **[docs/BANCO_DE_DADOS.md](docs/BANCO_DE_DADOS.md)**.
 
@@ -107,7 +107,7 @@ lib/
 └── widgets/                 # componentes reutilizáveis (botões, cartões…)
 assets/                      # fontes e logo
 docs/                        # manuais, PDFs das entregas e prints
-test/                        # testes automáticos
+test/                        # testes automáticos (banco/, modelos/, regras/, telas/)
 web/                         # versão web (inclui o SQLite para navegador)
 android/                     # versão Android
 ```

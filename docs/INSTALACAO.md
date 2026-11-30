@@ -200,12 +200,16 @@ O instalador fica em `build\app\outputs\flutter-apk\app-release.apk`. Mande o ar
 flutter test
 ```
 
-Resultado esperado: `All tests passed!`. São **10 testes**:
+Resultado esperado: `+91: All tests passed!`. São **91 testes**, organizados por camada:
 
-- `database_test.dart` (4): criação das tabelas, CRUD de usuário, cálculo do Travel Match e CRUD de viagem + roteiro com exclusão em cascata;
-- `favoritos_test.dart` (2): ordem dos favoritos e isolamento entre usuários;
-- `alterar_senha_test.dart` (3): troca de senha, senha atual errada e senha nova curta demais;
-- `widget_test.dart` (1): fluxo de telas splash → início → cadastro.
+| Pasta | Testes | O que é verificado |
+|---|---|---|
+| `test/banco/` | 30 | CRUD de usuários, viagens e roteiro, exclusão em cascata, restrições do banco (FK e CHECK), favoritos, histórico de buscas, alterar senha, perfil e sessão |
+| `test/modelos/` | 32 | Conversão entre banco e objetos (`toMap`/`fromMap`), cálculo de custos, duração da viagem, formatação de datas e valores |
+| `test/regras/` | 7 | Regras do Travel Match (tipo, orçamento, bônus de prioridade, limites de 30% a 99%) |
+| `test/telas/` | 22 | Rotas, cadastro, questionário, formulário da viagem e fluxo inicial (testes de widget) |
+
+Para rodar só uma pasta: `flutter test test/banco`.
 
 ---
 

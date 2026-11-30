@@ -168,7 +168,7 @@ Frases curtas para explicar durante a demonstração:
 - "A senha **não fica em texto puro**: salvamos o **hash SHA-256**."
 - "A **sessão** (quem está logado) fica no **SharedPreferences**, visto na aula de Persistência parte 1."
 - "O acesso ao banco fica em **repositórios** (`lib/data/`), um para cada tabela, como o `SQLHelper` do exemplo da aula."
-- "Temos **10 testes automáticos** que rodam o CRUD inteiro em um banco em memória (`flutter test`)."
+- "Temos **91 testes automáticos**: o CRUD inteiro em um banco em memória, as regras do Travel Match e as telas (`flutter test`)."
 
 O projeto completo do banco (diagrama, dicionário de dados e matriz CRUD) está na **[documentação da Sprint 4](sprint4-documentacao-do-sistema.pdf)** (o SQL está no **[PDF da Sprint 3](sprint3-armazenamento-e-persistencia.pdf)**) e em **[BANCO_DE_DADOS.md](BANCO_DE_DADOS.md)**.
 

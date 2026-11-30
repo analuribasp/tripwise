@@ -54,9 +54,7 @@ O SQL completo de criação está em [`lib/data/schema.dart`](../lib/data/schema
 | `lib/data/destino_repository.dart` | Destinos, cálculo do Travel Match, buscas e favoritos (incluindo a lista de favoritos) |
 | `lib/data/session.dart` | Sessão com SharedPreferences |
 | `lib/data/db_factory_web.dart` / `db_factory_stub.dart` | Escolhe o SQLite do navegador (web) ou o nativo (Android) |
-| `test/database_test.dart` | Testes do CRUD e do Travel Match em banco em memória |
-| `test/favoritos_test.dart` | Testes da lista de favoritos |
-| `test/alterar_senha_test.dart` | Testes de alterar senha |
+| `test/banco/` | 30 testes do banco em memória: CRUD, cascata, restrições, favoritos, buscas, senha, perfil e sessão |
 
 ## Ver os dados no celular virtual
 
