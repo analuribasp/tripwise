@@ -54,6 +54,8 @@ Perfil + Preferências + Orçamento + Período
 
 ## Telas
 
+🎬 **Vídeo de demonstração:** [`docs/demo-tripwise.mp4`](docs/demo-tripwise.mp4)
+
 | Início | Cadastro | Home | Preferências |
 |:---:|:---:|:---:|:---:|
 | <img src="docs/screenshots/01-inicio.png" width="190"> | <img src="docs/screenshots/02-cadastro.png" width="190"> | <img src="docs/screenshots/03-home.png" width="190"> | <img src="docs/screenshots/04-preferencias.png" width="190"> |
@@ -130,7 +132,8 @@ Algum erro? Veja a tabela **[Deu erro? Problemas comuns](docs/INSTALACAO.md#10-d
 | Sprint 2 | Interface do app e navegação em Flutter | [`docs/sprint2-interface-do-app.pdf`](docs/sprint2-interface-do-app.pdf) |
 | Sprint 3 | Armazenamento e persistência (SQLite + CRUD) | [`docs/sprint3-armazenamento-e-persistencia.pdf`](docs/sprint3-armazenamento-e-persistencia.pdf) |
 | Sprint 4 | Entrega final: documentação completa do sistema | [`docs/sprint4-documentacao-do-sistema.pdf`](docs/sprint4-documentacao-do-sistema.pdf) |
-| Sprint 4 | Slides da apresentação final | [`docs/apresentacao-final.pdf`](docs/apresentacao-final.pdf) |
+| Sprint 4 | Slides da apresentação final (PDF e PowerPoint com vídeo) | [`docs/apresentacao-final.pdf`](docs/apresentacao-final.pdf) · [`docs/apresentacao-final.pptx`](docs/apresentacao-final.pptx) |
+| Sprint 4 | Vídeo de demonstração de todas as funcionalidades (2 min 30 s) | [`docs/demo-tripwise.mp4`](docs/demo-tripwise.mp4) |
 
 ## Equipe
 
