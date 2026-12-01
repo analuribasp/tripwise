@@ -13,6 +13,7 @@ import 'screens/preferences_screen.dart';
 import 'screens/profile_screen.dart';
 import 'screens/signup_screen.dart';
 import 'screens/splash_screen.dart';
+import 'screens/terms_screen.dart';
 import 'screens/trip_detail_screen.dart';
 import 'screens/trip_form_screen.dart';
 import 'screens/welcome_screen.dart';
@@ -40,6 +41,7 @@ class AppRoutes {
   static const profile = '/perfil';
   static const about = '/sobre';
   static const favorites = '/favoritos';
+  static const terms = '/termos';
 
   /// Rotas acessíveis pela barra de navegação inferior, na ordem das abas.
   static const tabs = [home, preferences, myTrips, about];
@@ -66,6 +68,7 @@ class AppRoutes {
       profile => const ProfileScreen(),
       about => AboutScreen(showNav: args != false),
       favorites => const FavoritesScreen(),
+      terms => const TermsScreen(),
       _ => const HomeScreen(),
     };
     return MaterialPageRoute(builder: (_) => page, settings: settings);

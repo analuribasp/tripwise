@@ -141,7 +141,17 @@ class AboutScreen extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(height: 14),
+            const SizedBox(height: 6),
+            Center(
+              child: TextButton(
+                onPressed: () =>
+                    Navigator.of(context).pushNamed(AppRoutes.terms),
+                style: TextButton.styleFrom(
+                    foregroundColor: AppColors.azulMarinho),
+                child: const Text('Termos de uso e política de privacidade'),
+              ),
+            ),
+            const SizedBox(height: 8),
             const Text(
               'Projeto Integrado · Desenvolvimento Móvel · PUC Minas · 2026/2\nVersão 1.0.0',
               textAlign: TextAlign.center,

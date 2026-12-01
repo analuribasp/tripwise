@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
 import '../app_routes.dart';
@@ -34,6 +35,8 @@ class _SignupScreenState extends State<SignupScreen> {
   final _confirmar = TextEditingController();
   final Set<String> _selecionados = {'Relax', 'Econômico'};
   bool _aceitouTermos = true;
+  late final TapGestureRecognizer _abrirTermos = TapGestureRecognizer()
+    ..onTap = () => Navigator.of(context).pushNamed(AppRoutes.terms);
   bool _salvando = false;
 
   @override
@@ -41,6 +44,7 @@ class _SignupScreenState extends State<SignupScreen> {
     for (final c in [_nome, _email, _cidade, _senha, _confirmar]) {
       c.dispose();
     }
+    _abrirTermos.dispose();
     super.dispose();
   }
 
@@ -182,9 +186,23 @@ class _SignupScreenState extends State<SignupScreen> {
                 contentPadding: EdgeInsets.zero,
                 controlAffinity: ListTileControlAffinity.leading,
                 dense: true,
-                title: const Text(
-                  'Aceito os termos de uso e a política de privacidade',
-                  style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
+                title: Text.rich(
+                  TextSpan(
+                    style: const TextStyle(
+                        fontSize: 13, color: AppColors.textSecondary),
+                    children: [
+                      const TextSpan(text: 'Aceito os '),
+                      TextSpan(
+                        text: 'termos de uso e a política de privacidade',
+                        style: const TextStyle(
+                          color: AppColors.azulMarinho,
+                          fontWeight: FontWeight.w700,
+                          decoration: TextDecoration.underline,
+                        ),
+                        recognizer: _abrirTermos,
+                      ),
+                    ],
+                  ),
                 ),
               ),
               const SizedBox(height: 14),
