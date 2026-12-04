@@ -174,6 +174,20 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
                     const SizedBox(height: 16),
                     OutlinedButton.icon(
+                      onPressed: () =>
+                          Navigator.of(context).pushNamed(AppRoutes.plans),
+                      icon: const Icon(Icons.workspace_premium_outlined),
+                      label: const Text('Planos e Premium'),
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: AppColors.azulMarinho,
+                        minimumSize: const Size.fromHeight(48),
+                        side: const BorderSide(color: AppColors.bordaInput),
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(14)),
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    OutlinedButton.icon(
                       onPressed: _alterarSenha,
                       icon: const Icon(Icons.lock_outline_rounded),
                       label: const Text('Alterar senha'),

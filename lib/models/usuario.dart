@@ -5,6 +5,7 @@ class Usuario {
   final String email;
   final String cidadeOrigem;
   final List<String> estilos;
+  final String plano;
 
   const Usuario({
     required this.id,
@@ -12,6 +13,7 @@ class Usuario {
     required this.email,
     this.cidadeOrigem = '',
     this.estilos = const [],
+    this.plano = 'gratis',
   });
 
   factory Usuario.fromMap(Map<String, Object?> m,
@@ -22,7 +24,10 @@ class Usuario {
         email: m['email'] as String,
         cidadeOrigem: (m['cidade_origem'] as String?) ?? '',
         estilos: estilos,
+        plano: (m['plano'] as String?) ?? 'gratis',
       );
+
+  bool get isPremium => plano == 'premium';
 
   String get primeiroNome => nome.trim().split(RegExp(r'\s+')).first;
 }

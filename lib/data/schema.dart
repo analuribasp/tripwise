@@ -288,3 +288,11 @@ const custosItens = [
   ('Alimentação', 'pessoa_dia'),
   ('Passeios', 'pessoa'),
 ];
+
+/// Migração da versão 1 para a 2: plano do usuário (grátis ou premium).
+const migracaoV2 = [
+  '''
+  ALTER TABLE usuarios
+  ADD COLUMN plano TEXT NOT NULL DEFAULT 'gratis'
+  CHECK (plano IN ('gratis', 'premium'))''',
+];

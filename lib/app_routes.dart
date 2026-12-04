@@ -9,6 +9,7 @@ import 'screens/home_screen.dart';
 import 'screens/login_screen.dart';
 import 'screens/match_screen.dart';
 import 'screens/my_trips_screen.dart';
+import 'screens/plans_screen.dart';
 import 'screens/preferences_screen.dart';
 import 'screens/profile_screen.dart';
 import 'screens/signup_screen.dart';
@@ -42,6 +43,7 @@ class AppRoutes {
   static const about = '/sobre';
   static const favorites = '/favoritos';
   static const terms = '/termos';
+  static const plans = '/planos';
 
   /// Rotas acessíveis pela barra de navegação inferior, na ordem das abas.
   static const tabs = [home, preferences, myTrips, about];
@@ -51,8 +53,8 @@ class AppRoutes {
     final Widget page = switch (settings.name) {
       splash => const SplashScreen(),
       welcome => const WelcomeScreen(),
-      login => const LoginScreen(),
-      signup => const SignupScreen(),
+      login => LoginScreen(voltar: args == true),
+      signup => SignupScreen(voltar: args == true),
       home => const HomeScreen(),
       preferences =>
         PreferencesScreen(tipoInicial: args is String ? args : null),
@@ -69,6 +71,7 @@ class AppRoutes {
       about => AboutScreen(showNav: args != false),
       favorites => const FavoritesScreen(),
       terms => const TermsScreen(),
+      plans => const PlansScreen(),
       _ => const HomeScreen(),
     };
     return MaterialPageRoute(builder: (_) => page, settings: settings);

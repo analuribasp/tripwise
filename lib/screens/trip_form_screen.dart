@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../app_routes.dart';
 import '../data/destino_repository.dart';
+import '../data/plano_repository.dart';
 import '../data/session.dart';
 import '../data/viagem_repository.dart';
 import '../models/destination.dart';
@@ -111,6 +112,33 @@ class _TripFormScreenState extends State<TripFormScreen> {
     });
   }
 
+  /// Avisa que o plano Grátis chegou ao limite de viagens salvas.
+  Future<void> _avisarLimite() async {
+    final verPlanos = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: AppColors.offWhite,
+        title: const Text('Limite do plano Grátis'),
+        content: Text(
+            'O plano Grátis permite até ${PlanoRepository.limiteViagensGratis} viagens salvas ao mesmo tempo. Exclua uma viagem ou conheça o Premium.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Fechar'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            style: FilledButton.styleFrom(backgroundColor: AppColors.azulMarinho),
+            child: const Text('Ver planos'),
+          ),
+        ],
+      ),
+    );
+    if (verPlanos == true && mounted) {
+      Navigator.of(context).pushNamed(AppRoutes.plans);
+    }
+  }
+
   Future<void> _salvar() async {
     if (!_formKey.currentState!.validate()) return;
     final usuarioId = Session.usuarioId;
@@ -134,6 +162,11 @@ class _TripFormScreenState extends State<TripFormScreen> {
         mostrarAviso(context, 'Viagem atualizada.');
         Navigator.of(context).pop(true);
       } else {
+        if (!await PlanoRepository.podeSalvarViagem(usuarioId)) {
+          if (!mounted) return;
+          await _avisarLimite();
+          return;
+        }
         // CREATE: grava a viagem e copia o roteiro sugerido.
         final m = widget.args.match!;
         final id = await ViagemRepository.criar(

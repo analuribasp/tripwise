@@ -65,3 +65,16 @@ $adb = "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"
 ```
 
 Mais detalhes no **[Manual de demonstração](DEMONSTRACAO.md#4-provar-que-os-dados-estão-gravados)**.
+
+
+## Versão 2 do banco: plano do usuário
+
+A versão 2 acrescenta a coluna `plano` na tabela `usuarios`:
+
+| Coluna | Tipo | Restrições |
+|---|---|---|
+| `plano` | TEXT | obrigatório, padrão `'gratis'`, `CHECK (plano IN ('gratis', 'premium'))` |
+
+- **Migração:** `DatabaseHelper._migrar` aplica `migracaoV2` (em `schema.dart`) no `onUpgrade`. Bancos novos passam pelo mesmo caminho: criam o esquema da versão 1 e aplicam a migração.
+- **Regra do plano Grátis:** até 3 viagens salvas ao mesmo tempo (`PlanoRepository.podeSalvarViagem`). O plano Premium não tem limite e não vê o banner de anúncios.
+- **A assinatura é simulada:** a tela de planos só grava o plano no banco, sem cobrança real.
