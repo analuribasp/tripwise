@@ -36,7 +36,12 @@ void main() {
 
   test('banco da versão 1 é migrado sem perder usuários', () async {
     final pasta = Directory.systemTemp.createTempSync('tripwise_migracao');
-    addTearDown(() => pasta.deleteSync(recursive: true));
+    addTearDown(() async {
+    await DatabaseHelper.fechar();
+    if (await pasta.exists()) {
+      await pasta.delete(recursive: true);
+    }
+    });
     final caminho = '${pasta.path}/v1.db';
 
     final antigo = await databaseFactory.openDatabase(

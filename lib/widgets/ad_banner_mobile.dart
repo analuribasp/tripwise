@@ -1,6 +1,6 @@
-import 'dart:io' show Platform;
-
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
+
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import '../data/plano_atual.dart';
@@ -9,7 +9,10 @@ import '../data/plano_atual.dart';
 const _unidadeAndroid = 'ca-app-pub-3940256099942544/6300978111';
 const _unidadeIos = 'ca-app-pub-3940256099942544/2934735716';
 
-bool get _suportado => Platform.isAndroid || Platform.isIOS;
+bool get _suportado =>
+    !kIsWeb &&
+    (defaultTargetPlatform == TargetPlatform.android ||
+        defaultTargetPlatform == TargetPlatform.iOS);
 
 /// Inicia o SDK de anúncios. Não faz nada fora do Android e do iOS.
 Future<void> iniciarAnuncios() async {
@@ -57,7 +60,9 @@ class _AdBannerState extends State<AdBanner> {
 
   void _criar() {
     _banner = BannerAd(
-      adUnitId: Platform.isAndroid ? _unidadeAndroid : _unidadeIos,
+      adUnitId: defaultTargetPlatform == TargetPlatform.android
+      ? _unidadeAndroid
+      : _unidadeIos,  
       size: AdSize.banner,
       request: const AdRequest(),
       listener: BannerAdListener(

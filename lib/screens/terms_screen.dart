@@ -13,7 +13,7 @@ const _contato = '[PREENCHER: e-mail de contato]';
 class TermsScreen extends StatelessWidget {
   const TermsScreen({super.key});
 
-  static const _versao = 'Versão 1.0 · atualizada em 30 de novembro de 2026';
+  static const _versao = 'Versão 1.1 · atualizada em 14 de dezembro de 2026';
 
   static const _termos = [
     _Secao(
@@ -116,7 +116,7 @@ class TermsScreen extends StatelessWidget {
     _Secao(
       '6. Compartilhamento',
       [
-        'Não vendemos dados. O conteúdo da sua conta não é compartilhado com terceiros, exceto o que é descrito no item de anúncios. Links de parceiros abrem sites de terceiros, que têm política própria e são identificados como link de parceiro.'
+        'Não vendemos dados. O conteúdo da sua conta não é compartilhado com terceiros, exceto o que é descrito neste item e no item de anúncios. Ao usar o botão de compartilhar viagem, o destino, a UF, a duração e a descrição do destino são enviados, por sua escolha, ao aplicativo que você selecionar, que segue a própria política de privacidade. Observações, datas, custos e roteiro não são incluídos.'
       ],
     ),
     _Secao(

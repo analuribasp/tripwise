@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+import 'package:share_plus/share_plus.dart';
+import '../data/destino_repository.dart';
+
 import '../app_routes.dart';
 import '../data/viagem_repository.dart';
 import '../models/trip_preferences.dart';
@@ -67,6 +70,33 @@ class _TripDetailScreenState extends State<TripDetailScreen> {
     if (!mounted) return;
     mostrarAviso(context, 'Viagem excluída.');
     AppRoutes.goToTab(context, 2);
+  }
+
+    /// Abre o menu de compartilhamento com os dados da viagem.
+  Future<void> _compartilharViagem() async {
+    final v = _viagem!;
+    final titulo = 'Viagem para ${v.destinoNome}';
+
+    try {
+      final destino = await DestinoRepository.buscarPorId(v.destinoId);
+      final descricao = destino?.description.trim() ?? '';
+      final mensagem = [
+        '✈️ $titulo',
+        '📍 Destino: ${v.destinoNome} - ${v.destinoUf}',
+        '🗓️ Duração: ${v.dias} ${v.dias == 1 ? 'dia' : 'dias'}',
+        if (descricao.isNotEmpty) '📝 $descricao',
+        '',
+        'Que tal conhecer ${v.destinoNome}? Planeje essa viagem com o TripWise!',
+      ].join('\n');
+
+      await SharePlus.instance.share(
+        ShareParams(text: mensagem, subject: titulo),
+      );
+    } catch (_) {
+      if (mounted) {
+        mostrarAviso(context, 'Não foi possível compartilhar a viagem.');
+      }
+    }
   }
 
   /// UPDATE: marca/desmarca o item como concluído.
@@ -150,6 +180,12 @@ class _TripDetailScreenState extends State<TripDetailScreen> {
                                 : AppRoutes.goToTab(context, 2),
                           ),
                           const Spacer(),
+                          TwIconButton(
+                            icon: Icons.share_outlined,
+                            tooltip: 'Compartilhar viagem',
+                            onPressed: _compartilharViagem,
+                          ),
+                          const SizedBox(width: 8),
                           TwIconButton(
                             icon: Icons.edit_outlined,
                             tooltip: 'Editar viagem',

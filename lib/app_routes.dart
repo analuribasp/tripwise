@@ -53,8 +53,8 @@ class AppRoutes {
     final Widget page = switch (settings.name) {
       splash => const SplashScreen(),
       welcome => const WelcomeScreen(),
-      login => LoginScreen(voltar: args == true),
-      signup => SignupScreen(voltar: args == true),
+      login => const LoginScreen(),
+      signup => const SignupScreen(),
       home => const HomeScreen(),
       preferences =>
         PreferencesScreen(tipoInicial: args is String ? args : null),
